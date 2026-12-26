@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "b2b-lead-tech-enricher-mcp",
+  "title": "B2B Lead, Contact, Tech-Stack & Ad-Pixel Enricher (MCP/Clay/n8n)",
+  "description": "Fast, zero-browser domain enricher for B2B outbound, Clay, n8n, Make & AI agents (MCP). Extracts verified-format emails, phones, social profiles, 25+ technologies & ad pixels (Meta/TikTok/LinkedIn/GTM), hiring & pricing buying signals, load speed, SSL/mobile checks, and a compact LLM Markdown brief.",
+  "version": "1.0.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 128,
+  "dockerfile": "./Dockerfile",
+  "input": "./input_schema.json",
+  "readme": "./README.md",
+  "defaultRunOptions": {
+    "memoryMbytes": 256,
+    "timeoutSecs": 300
+  }
+}
