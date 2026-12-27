@@ -1,0 +1,14 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "B2B Lead & Tech-Stack Enricher Output",
+  "description": "Structured B2B contact, tech-stack, ad-pixel, and buying-signal dataset.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Enriched B2B Domains",
+      "description": "Dataset items containing extracted emails, phones, social links, technologies, ad pixels, buying signals, and Markdown briefs.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
