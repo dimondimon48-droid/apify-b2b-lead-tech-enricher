@@ -1,0 +1,44 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "domain": { "type": "string", "description": "Normalized company domain." },
+      "ok": { "type": "boolean", "description": "Whether the domain fetched cleanly." },
+      "final_url": { "type": "string", "description": "Final resolved URL." },
+      "http_status": { "type": "integer", "description": "HTTP status code." },
+      "load_time_ms": { "type": "integer", "description": "Homepage load time in milliseconds." },
+      "ssl_ok": { "type": "boolean", "description": "Whether HTTPS is active." },
+      "mobile_viewport_ok": { "type": "boolean", "description": "Whether mobile viewport meta tag is present." },
+      "title": { "type": "string", "description": "Homepage HTML title." },
+      "meta_description": { "type": "string", "description": "Meta description." },
+      "emails": { "type": "array", "description": "Extracted business email addresses." },
+      "phones": { "type": "array", "description": "Extracted phone numbers." },
+      "socials": { "type": "object", "description": "Social links keyed by network." },
+      "tech_names": { "type": "array", "description": "Detected technologies and ad pixels." },
+      "buying_signals": { "type": "object", "description": "Hiring, pricing page, and active ad-pixel flags." },
+      "markdown_brief": { "type": "string", "description": "Compact LLM-ready Markdown brief." }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Enriched Leads Overview",
+      "transformation": {
+        "fields": ["domain", "title", "emails", "phones", "tech_names", "http_status", "load_time_ms"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": { "label": "Domain", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "emails": { "label": "Emails", "format": "array" },
+          "phones": { "label": "Phones", "format": "array" },
+          "tech_names": { "label": "Tech & Pixels", "format": "array" },
+          "http_status": { "label": "HTTP", "format": "number" },
+          "load_time_ms": { "label": "ms", "format": "number" }
+        }
+      }
+    }
+  }
+}
