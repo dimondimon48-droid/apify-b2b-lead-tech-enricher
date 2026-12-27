@@ -1,0 +1,44 @@
+{
+  "title": "B2B Lead, Contact, Tech-Stack & Ad-Pixel Enricher Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Domains or Website URLs",
+      "type": "array",
+      "description": "List of company domains or URLs to enrich (e.g., stripe.com, https://apify.com). Up to 500 per run.",
+      "default": ["apify.com", "stripe.com"],
+      "editor": "stringList",
+      "items": { "type": "string" }
+    },
+    "crawlSubpages": {
+      "title": "Crawl Contact / About / Careers Subpages",
+      "type": "boolean",
+      "description": "Automatically inspects discovered same-domain /contact, /about, /careers, /jobs, and /pricing links to uncover more emails, phones, and buying signals.",
+      "default": true
+    },
+    "maxSubpagesPerDomain": {
+      "title": "Max Subpages Per Domain",
+      "type": "integer",
+      "description": "Maximum number of internal subpages to fetch per domain when crawlSubpages is enabled.",
+      "default": 3,
+      "minimum": 0,
+      "maximum": 6
+    },
+    "concurrency": {
+      "title": "Parallel Workers",
+      "type": "integer",
+      "description": "Number of domains to enrich concurrently.",
+      "default": 6,
+      "minimum": 1,
+      "maximum": 15
+    },
+    "includeMarkdownBrief": {
+      "title": "Include LLM / MCP Markdown Brief",
+      "type": "boolean",
+      "description": "Attaches a concise, token-efficient markdown_brief per company ready for Clay, n8n, Claude, Cursor, and MCP workflows.",
+      "default": true
+    }
+  },
+  "required": ["domains"]
+}
